@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Exportaciones Perú-Panamá | Final v9</title>
-    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <title>Dashboard Perú-Panamá | Comercio, Turismo e Inversión 2021–2024</title>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -102,43 +102,291 @@
         .cc-text { font-size: 14px; color: #555; line-height: 1.6; }
         .cc-highlight { background: rgba(217, 16, 35, 0.05); padding: 10px; border-radius: 8px; margin-top: 15px; font-size: 13px; color: var(--primary); font-weight: 600; border-left: 3px solid var(--primary); }
 
+        /* EXTENSIÓN: COMERCIO, TURISMO E INVERSIÓN */
+        .sidebar { width: 264px; padding: 26px 18px; }
+        .main-content { margin-left: 264px; padding: 32px 36px 56px; }
+        .logo { margin-bottom: 26px; padding: 0 10px; }
+        .nav-item { padding: 11px 16px; margin-bottom: 4px; font-size: 14px; }
+        button.nav-item { width: 100%; border: 0; background: transparent; font-family: 'Inter', sans-serif; text-align: left; }
+        button.nav-item:hover { background: #F4F7FE; color: var(--secondary); }
+        .nav-label { padding: 16px 16px 6px; font-size: 10px; line-height: 1.4; letter-spacing: 1px; text-transform: uppercase; color: var(--text-light); font-weight: 700; }
+        .header { gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+        .header .eyebrow { margin: 0 0 4px; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 700; color: var(--primary); }
+        .header h2 { font-size: 30px; line-height: 1.15; }
+        .header-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+        .period-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid #E1E8F5; border-radius: 999px; background: #fff; color: var(--muted); font-size: 12px; font-weight: 600; }
+        .profile { display: flex; align-items: center; gap: 12px; }
+        .profile-img { flex: 0 0 auto; }
+
+        .overview-hero { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 34px 36px; margin-bottom: 28px; border-radius: 24px; color: #fff; background: radial-gradient(circle at 92% 8%, rgba(230,180,0,0.20), transparent 30%), linear-gradient(135deg, #0F2130 0%, #15384F 62%, #1D4A61 100%); }
+        .overview-hero::after { content: ''; position: absolute; right: -80px; bottom: -120px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(217,16,35,0.35), transparent 66%); pointer-events: none; }
+        .overview-hero > div:first-child { position: relative; z-index: 1; max-width: 760px; }
+        .overview-hero .eyebrow { display: block; margin-bottom: 12px; color: var(--accent); font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 700; }
+        .overview-hero h3 { margin: 0 0 12px; max-width: 720px; font-family: 'Montserrat', sans-serif; font-size: 28px; line-height: 1.22; }
+        .overview-hero p { margin: 0; max-width: 720px; font-size: 14px; line-height: 1.65; color: rgba(255,255,255,0.8); }
+        .hero-figure { position: relative; z-index: 1; flex: 0 0 auto; min-width: 224px; padding: 20px 22px; border: 1px solid rgba(255,255,255,0.16); border-radius: 18px; background: rgba(255,255,255,0.08); backdrop-filter: blur(4px); }
+        .hero-figure strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 28px; line-height: 1.1; color: #fff; }
+        .hero-figure span { display: block; margin-top: 7px; color: rgba(255,255,255,0.7); font-size: 12px; line-height: 1.45; }
+
+        .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 30px; }
+        .pillar { display: flex; flex-direction: column; position: relative; overflow: hidden; padding: 24px; border-radius: 20px; background: var(--card-bg); box-shadow: 0 10px 30px rgba(0,0,0,0.035); }
+        .pillar::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--pillar-color, var(--primary)); }
+        .pillar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+        .pillar-icon { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 13px; background: color-mix(in srgb, var(--pillar-color, var(--primary)) 11%, white); color: var(--pillar-color, var(--primary)); font-size: 18px; }
+        .pillar-tag { padding: 5px 9px; border-radius: 999px; background: #F4F7FE; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+        .pillar h3 { margin: 0 0 8px; font-family: 'Montserrat', sans-serif; font-size: 18px; line-height: 1.3; color: var(--secondary); }
+        .pillar > p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+        .pillar-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 20px; }
+        .pillar-metric { padding: 11px 12px; border-radius: 12px; background: #F8FAFF; border: 1px solid #EEF2FA; }
+        .pillar-metric strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 17px; line-height: 1.2; color: var(--secondary); }
+        .pillar-metric span { display: block; margin-top: 4px; font-size: 11px; line-height: 1.35; color: var(--muted); }
+        .btn { align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 0; border-radius: 10px; background: var(--secondary); color: #FFFFFF; font: 600 13px 'Inter', sans-serif; cursor: pointer; transition: background 0.2s ease, transform 0.2s ease; }
+        .btn:hover { background: #1D405D; transform: translateY(-1px); }
+        .btn i { font-size: 11px; }
+        .btn:focus-visible, .nav-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 0 0 18px; }
+        .section-heading h2 { margin: 0; font-family: 'Montserrat', sans-serif; font-size: 25px; line-height: 1.2; color: var(--secondary); }
+        .section-heading p { margin: 5px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+        .section-heading.sub-heading { margin-top: 6px; }
+        .badge { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid #E1E8F5; border-radius: 999px; background: #fff; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.2px; }
+        .badge i { color: var(--primary); }
+        .badge.green i { color: #0E9F6E; }
+        .badge.blue i { color: #2E6FDB; }
+        .chart-note { font-size: 11px; font-weight: 600; color: var(--text-light); white-space: nowrap; }
+        .chart-header { align-items: baseline; gap: 12px; }
+        .chart-card, .kpi-card { min-width: 0; }
+        .grid-2 > *, .pillar-charts > *, .split > *, .top-grid > *, .strategy-grid > * { min-width: 0; }
+        .chart-title { font-size: 16px; }
+
+        .pillar-charts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 30px; }
+        .pillar-charts .chart-card { padding: 20px; }
+        .mini-chart { height: 250px; }
+        .insight-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 30px; padding: 22px 26px; border-radius: 20px; background: var(--card-bg); box-shadow: 0 10px 30px rgba(0,0,0,0.035); }
+        .insight-strip h5 { margin: 0 0 6px; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-light); font-weight: 700; }
+        .insight-strip strong { display: block; margin-bottom: 4px; font-family: 'Montserrat', sans-serif; font-size: 18px; color: var(--secondary); }
+        .insight-strip p { margin: 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
+
+        .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .kpi-info h3 { font-size: clamp(20px, 2vw, 24px); white-space: nowrap; }
+        .kpi-delta { display: inline-block; margin-top: 5px; font-size: 11px; line-height: 1.3; font-weight: 600; color: var(--success); }
+        .kpi-delta.negative { color: var(--danger); }
+        .kpi-delta.neutral { color: var(--muted); }
+        .kpi-note { display: block; margin-top: 4px; font-size: 11px; line-height: 1.35; color: var(--muted); font-weight: 500; }
+
+        .split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 30px; margin-bottom: 30px; align-items: start; }
+        .split .chart-card { height: auto; }
+        .data-table td { white-space: nowrap; }
+        .data-table.compact th, .data-table.compact td { padding: 10px 8px; }
+        .data-table tr.total-row td { background: #F7F9FE; border-top: 1px solid #DDE5F3; color: var(--secondary); font-weight: 700; }
+        .note { margin-top: 16px; padding: 13px 15px; border: 1px dashed #D9E2F2; border-radius: 12px; background: #F8FAFF; color: var(--muted); font-size: 11.5px; line-height: 1.6; }
+        .note strong { color: var(--secondary); }
+        .note + .note { margin-top: 10px; }
+        .neg-text { color: var(--danger); font-weight: 700; }
+
+        .company-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+        .company-chip { display: flex; align-items: flex-start; gap: 9px; padding: 11px 12px; border: 1px solid #E9EEF7; border-radius: 12px; background: #F8FAFF; }
+        .company-chip i { margin-top: 2px; color: #2E6FDB; font-size: 12px; }
+        .company-chip strong { display: block; font-size: 12px; line-height: 1.35; color: var(--secondary); }
+        .company-chip span { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.4; color: var(--muted); }
+        .source-list { display: grid; gap: 10px; }
+        .source-item { padding: 13px 15px; border-radius: 12px; background: #F8FAFF; border: 1px solid #EEF2FA; font-size: 12px; line-height: 1.55; color: var(--muted); }
+        .source-item strong { display: block; margin-bottom: 2px; color: var(--secondary); }
+        .source-item a { color: #2E6FDB; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+        .source-item a:hover { text-decoration: underline; }
+        .clean-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.7; color: #4B5875; }
+        .clean-list li { margin-bottom: 6px; }
+        .clean-list strong { color: var(--secondary); }
+
         @media (max-width: 1024px) {
             .sidebar { width: 80px; padding: 20px 10px; }
-            .logo span, .nav-item span { display: none; }
-            .main-content { margin-left: 80px; }
-            .grid-2, .top-grid, .deep-dive-grid, .strategy-grid, .insights-container, .conclusions-grid, .glossary-grid, .comp-grid { grid-template-columns: 1fr; }
-            .nav-item { justify-content: center; }
+            .logo { padding: 0; margin-bottom: 24px; justify-content: center; }
+            .logo span, .nav-item span, .nav-label { display: none; }
+            .main-content { margin-left: 80px; padding: 28px 24px 48px; }
+            .grid-2, .top-grid, .deep-dive-grid, .strategy-grid, .insights-container, .conclusions-grid, .glossary-grid, .comp-grid, .split, .pillar-grid, .pillar-charts, .insight-strip { grid-template-columns: 1fr; }
+            .pillar:last-child, .pillar-charts .chart-card:last-child { grid-column: auto; }
+            .nav-item { justify-content: center; padding: 12px 0; }
+            .overview-hero { align-items: flex-start; flex-direction: column; }
+            .hero-figure { min-width: 0; width: 100%; }
+            .section-heading { align-items: flex-start; }
+        }
+
+        @media (max-width: 1399px) {
+            .kpi-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (min-width: 1400px) {
+            .kpi-card { padding: 20px; gap: 14px; }
+            .kpi-icon { width: 48px; height: 48px; font-size: 19px; }
+            .kpi-info h3 { font-size: 21px; }
+        }
+
+        @media (min-width: 820px) and (max-width: 1024px) {
+            .insight-strip { grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 20px; }
+        }
+
+        @media (min-width: 700px) and (max-width: 1180px) {
+            .pillar-grid, .pillar-charts { grid-template-columns: 1fr 1fr; }
+            .pillar:last-child, .pillar-charts .chart-card:last-child { grid-column: 1 / -1; }
+        }
+
+        @media (max-width: 640px) {
+            .sidebar { width: 68px; padding: 16px 8px; }
+            .main-content { margin-left: 68px; padding: 20px 14px 40px; }
+            .logo { font-size: 20px; margin-bottom: 20px; }
+            .header h2 { font-size: 23px; }
+            .header-meta { width: 100%; justify-content: flex-start; }
+            .profile > div:first-child { display: none; }
+            .overview-hero { padding: 24px 22px; border-radius: 20px; }
+            .overview-hero h3 { font-size: 22px; }
+            .pillar { padding: 20px; }
+            .pillar-metrics { grid-template-columns: 1fr 1fr; }
+            .pillar-metric { padding: 9px 10px; }
+            .pillar-metric strong { font-size: 14px; white-space: nowrap; }
+            .pillar-metric span { font-size: 10px; }
+            .pillar-charts .chart-card, .chart-card { padding: 18px; }
+            .insight-strip { padding: 20px; gap: 18px; }
+            .company-grid { grid-template-columns: 1fr; }
+            .kpi-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <div class="sidebar">
+    <aside class="sidebar" aria-label="Navegación del dashboard">
         <div class="logo"><i class="fa-solid fa-chart-simple"></i><span>PromPerú</span></div>
-        <ul class="nav-links">
-            <li class="nav-item active" onclick="showSection('general', this)"><i class="fa-solid fa-house"></i> <span>General</span></li>
-            <li class="nav-item" onclick="showSection('frescos', this)"><i class="fa-solid fa-leaf"></i> <span>Agro Fresco</span></li>
-            <li class="nav-item" onclick="showSection('procesados', this)"><i class="fa-solid fa-jar"></i> <span>Agro Procesado</span></li>
-            <li class="nav-item" onclick="showSection('pesca', this)"><i class="fa-solid fa-fish"></i> <span>Pesca</span></li>
-            <li class="nav-item" onclick="showSection('manufacturas', this)"><i class="fa-solid fa-industry"></i> <span>Manufacturas</span></li>
-            <li class="nav-item" onclick="showSection('quimicos', this)"><i class="fa-solid fa-flask"></i> <span>Químicos</span></li>
-            <li class="nav-item" onclick="showSection('textiles', this)"><i class="fa-solid fa-shirt"></i> <span>Textiles</span></li>
-            <li class="nav-item" onclick="showSection('glosario', this)"><i class="fa-solid fa-book"></i> <span>Glosario</span></li>
-            <li class="nav-item" onclick="showSection('conclusiones', this)"><i class="fa-solid fa-lightbulb"></i> <span>Conclusiones</span></li>
-        </ul>
-    </div>
+        <nav class="nav-links" aria-label="Secciones">
+            <button class="nav-item active" data-section="resumen" onclick="showSection('resumen')"><i class="fa-solid fa-table-columns"></i> <span>Resumen</span></button>
+            <button class="nav-item" data-section="general" onclick="showSection('general')"><i class="fa-solid fa-arrow-right-arrow-left"></i> <span>Comercio</span></button>
+            <button class="nav-item" data-section="turismo" onclick="showSection('turismo')"><i class="fa-solid fa-plane"></i> <span>Turismo</span></button>
+            <button class="nav-item" data-section="inversion" onclick="showSection('inversion')"><i class="fa-solid fa-building-columns"></i> <span>Inversión</span></button>
+            <div class="nav-label">Exportaciones por sector</div>
+            <button class="nav-item" data-section="frescos" onclick="showSection('frescos')"><i class="fa-solid fa-leaf"></i> <span>Agro Fresco</span></button>
+            <button class="nav-item" data-section="procesados" onclick="showSection('procesados')"><i class="fa-solid fa-jar"></i> <span>Agro Procesado</span></button>
+            <button class="nav-item" data-section="pesca" onclick="showSection('pesca')"><i class="fa-solid fa-fish"></i> <span>Pesca</span></button>
+            <button class="nav-item" data-section="manufacturas" onclick="showSection('manufacturas')"><i class="fa-solid fa-industry"></i> <span>Manufacturas</span></button>
+            <button class="nav-item" data-section="quimicos" onclick="showSection('quimicos')"><i class="fa-solid fa-flask"></i> <span>Químicos</span></button>
+            <button class="nav-item" data-section="textiles" onclick="showSection('textiles')"><i class="fa-solid fa-shirt"></i> <span>Textiles</span></button>
+            <div class="nav-label">Referencias</div>
+            <button class="nav-item" data-section="glosario" onclick="showSection('glosario')"><i class="fa-solid fa-book"></i> <span>Glosario</span></button>
+            <button class="nav-item" data-section="conclusiones" onclick="showSection('conclusiones')"><i class="fa-solid fa-lightbulb"></i> <span>Conclusiones</span></button>
+        </nav>
+    </aside>
 
-    <div class="main-content">
+    <main class="main-content">
         <div class="header">
-            <div><p>Dashboard Estratégico</p><h2>Exportaciones Perú → Panamá</h2></div>
-            <div class="profile">
-                <div style="text-align: right;"><div style="font-weight: 700; color: var(--secondary);">Juan Luis Reus</div><div style="font-size: 12px; color: var(--text-light);">PromPerú Panamá</div></div>
-                <div class="profile-img">JR</div>
+            <div><p class="eyebrow">Dashboard estratégico</p><h2>Perú – Panamá: comercio, turismo e inversión</h2></div>
+            <div class="header-meta">
+                <span class="period-pill"><i class="fa-regular fa-calendar"></i> 2021–2024</span>
+                <div class="profile">
+                    <div style="text-align: right;"><div style="font-weight: 700; color: var(--secondary);">Juan Luis Reus</div><div style="font-size: 12px; color: var(--text-light);">PromPerú Panamá</div></div>
+                    <div class="profile-img">JR</div>
+                </div>
             </div>
         </div>
 
-        <!-- GENERAL SECTION -->
-        <div id="general" class="section active">
+        <!-- RESUMEN -->
+        <div id="resumen" class="section active">
+            <div class="overview-hero">
+                <div>
+                    <span class="eyebrow">Resumen ejecutivo · 2021–2024</span>
+                    <h3>Bienes, viajeros y capital: una relación con tres velocidades.</h3>
+                    <p>Perú vende más bienes a Panamá de los que le compra. Panamá recibe a más viajeros peruanos de los que envía a Perú. Y el stock de inversión con origen panameño en Perú supera al stock peruano en Panamá.</p>
+                </div>
+                <div class="hero-figure">
+                    <strong>US$ 1,444.4M</strong>
+                    <span>stock de inversión bilateral en 2024<br>Panamá en Perú + Perú en Panamá</span>
+                </div>
+            </div>
+
+            <div class="pillar-grid">
+                <article class="pillar" style="--pillar-color:#D91023;">
+                    <div class="pillar-top"><div class="pillar-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></div><span class="pillar-tag">Comercio</span></div>
+                    <h3>Superávit amplio y canasta concentrada</h3>
+                    <p>Perú vendió 11.7 veces más bienes a Panamá de los que le compró en 2024. Los combustibles son el 75% del valor exportado en 2021–2024.</p>
+                    <div class="pillar-metrics">
+                        <div class="pillar-metric"><strong>US$ 662.7M</strong><span>comercio total 2024</span></div>
+                        <div class="pillar-metric"><strong>+2.9%</strong><span>CAGR 2021–2024</span></div>
+                        <div class="pillar-metric"><strong>US$ 558.7M</strong><span>superávit 2024</span></div>
+                        <div class="pillar-metric"><strong>92.1%</strong><span>peso de las exportaciones</span></div>
+                    </div>
+                    <button class="btn" onclick="showSection('general')">Ver comercio <i class="fa-solid fa-arrow-right"></i></button>
+                </article>
+
+                <article class="pillar" style="--pillar-color:#0E9F6E;">
+                    <div class="pillar-top"><div class="pillar-icon"><i class="fa-solid fa-plane"></i></div><span class="pillar-tag">Turismo</span></div>
+                    <h3>Panamá es más destino que emisor</h3>
+                    <p>En 2024 viajaron a Panamá 10.5 peruanos por cada panameño que llegó a Perú. La brecha se redujo frente a 2023.</p>
+                    <div class="pillar-metrics">
+                        <div class="pillar-metric"><strong>172,514</strong><span>peruanos en Panamá 2024</span></div>
+                        <div class="pillar-metric"><strong>16,376</strong><span>panameños en Perú 2024</span></div>
+                        <div class="pillar-metric"><strong>10.5×</strong><span>brecha bilateral 2024</span></div>
+                        <div class="pillar-metric"><strong>5.4%</strong><span>de las salidas de peruanos</span></div>
+                    </div>
+                    <button class="btn" onclick="showSection('turismo')">Ver turismo <i class="fa-solid fa-arrow-right"></i></button>
+                </article>
+
+                <article class="pillar" style="--pillar-color:#2E6FDB;">
+                    <div class="pillar-top"><div class="pillar-icon"><i class="fa-solid fa-building-columns"></i></div><span class="pillar-tag">Inversión</span></div>
+                    <h3>El capital se concentra en finanzas</h3>
+                    <p>El stock bilateral llegó a US$ 1,444.4M en 2024. Panamá aporta 75.7%; la inversión peruana en Panamá se concentra en banca y seguros.</p>
+                    <div class="pillar-metrics">
+                        <div class="pillar-metric"><strong>US$ 1,094.1M</strong><span>stock Panamá → Perú 2024</span></div>
+                        <div class="pillar-metric"><strong>US$ 350.3M</strong><span>stock Perú → Panamá 2024</span></div>
+                        <div class="pillar-metric"><strong>+77.5%</strong><span>salto del stock panameño 2024</span></div>
+                        <div class="pillar-metric"><strong>89.0%</strong><span>finanzas en el stock peruano</span></div>
+                    </div>
+                    <button class="btn" onclick="showSection('inversion')">Ver inversión <i class="fa-solid fa-arrow-right"></i></button>
+                </article>
+            </div>
+
+            <div class="section-heading">
+                <div><h2>Los tres pilares, en una vista</h2><p>Evolución anual de las tres dimensiones de la relación bilateral.</p></div>
+                <span class="badge"><i class="fa-solid fa-chart-line"></i> Datos oficiales</span>
+            </div>
+
+            <div class="pillar-charts">
+                <div class="chart-card">
+                    <div class="chart-header"><div class="chart-title">Comercio de bienes</div><span class="chart-note">US$ millones FOB</span></div>
+                    <div id="chart_resumen_comercio" class="mini-chart"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header"><div class="chart-title">Turismo bilateral</div><span class="chart-note">Miles de turistas</span></div>
+                    <div id="chart_resumen_turismo" class="mini-chart"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header"><div class="chart-title">Stock de inversión</div><span class="chart-note">US$ millones</span></div>
+                    <div id="chart_resumen_inversion" class="mini-chart"></div>
+                </div>
+            </div>
+
+            <div class="insight-strip">
+                <div><h5>Comercio</h5><strong>US$ 558.7M</strong><p>de superávit en 2024. El 92.1% del intercambio son ventas peruanas.</p></div>
+                <div><h5>Turismo</h5><strong>584,189</strong><p>peruanos más que panameños viajaron entre ambos países entre 2021 y 2024.</p></div>
+                <div><h5>Inversión</h5><strong>US$ 1,444.4M</strong><p>de stock bilateral en 2024. El 75.7% está registrado en Perú con origen Panamá.</p></div>
+            </div>
+
+            <div class="note"><strong>Fuentes y alcance.</strong> Comercio: SUNAT, exportaciones e importaciones FOB 2021–2024. Turismo: MINCETUR, Compendio de Cifras de Turismo (diciembre 2024). Inversión: PROINVERSIÓN (stock de Panamá en Perú) e INEC Panamá (stock de Perú en Panamá y flujos). Las cifras de inversión son stock por país de domicilio y no identifican al beneficiario final. El detalle de fuentes está en <a href="#" onclick="showSection('glosario'); return false;" style="color:#2E6FDB; font-weight:600; text-decoration:none;">Glosario y fuentes</a>.</div>
+        </div>
+
+        <!-- COMERCIO -->
+        <div id="general" class="section">
+            <div class="section-heading">
+                <div><h2>Comercio bilateral de bienes</h2><p>Exportaciones e importaciones FOB entre Perú y Panamá, 2021–2024.</p></div>
+                <span class="badge"><i class="fa-solid fa-ship"></i> Valores FOB · US$</span>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card"><div class="kpi-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></div><div class="kpi-info"><h4>Comercio total 2024</h4><h3>US$ 662.7M</h3><span class="kpi-delta">+1.0% vs 2023</span></div></div>
+                <div class="kpi-card"><div class="kpi-icon"><i class="fa-solid fa-ship"></i></div><div class="kpi-info"><h4>Exportaciones 2024</h4><h3>US$ 610.7M</h3><span class="kpi-delta negative">-1.2% vs 2023</span></div></div>
+                <div class="kpi-card"><div class="kpi-icon"><i class="fa-solid fa-download"></i></div><div class="kpi-info"><h4>Importaciones 2024</h4><h3>US$ 52.0M</h3><span class="kpi-delta neutral">+35.2% vs 2023</span></div></div>
+                <div class="kpi-card"><div class="kpi-icon"><i class="fa-solid fa-scale-balanced"></i></div><div class="kpi-info"><h4>Superávit comercial 2024</h4><h3>US$ 558.7M</h3><span class="kpi-note">84.3% del comercio total</span></div></div>
+            </div>
+
+            <div class="section-heading sub-heading">
+                <div><h2>Exportaciones peruanas a Panamá</h2><p>Valor, crecimiento, empresas, productos y sectores exportadores.</p></div>
+            </div>
+
             <div class="kpi-grid">
                 <div class="kpi-card"><div class="kpi-icon"><i class="fa-solid fa-sack-dollar"></i></div><div class="kpi-info"><h4>Total FOB (2021-2024)</h4><h3>$2,389.4M</h3></div></div>
                 <div class="kpi-card"><div class="kpi-icon"><i class="fa-solid fa-chart-line"></i></div><div class="kpi-info"><h4>Crecimiento (CAGR)</h4><h3>3.3%</h3></div></div>
@@ -146,9 +394,29 @@
                 <div class="kpi-card"><div class="kpi-icon"><i class="fa-solid fa-boxes-stacked"></i></div><div class="kpi-info"><h4>Productos</h4><h3>1,918</h3></div></div>
             </div>
             <div class="grid-2">
-                <div class="chart-card"><div class="chart-header"><div class="chart-title">Evolución de Exportaciones (2021-2024)</div></div><div id="chart_evolucion"></div></div>
-                <div class="chart-card"><div class="chart-header"><div class="chart-title">Participación por Sector (2021-2024)</div></div><div id="chart_sectores"></div></div>
+                <div class="chart-card"><div class="chart-header"><div class="chart-title">Evolución de exportaciones (2021–2024)</div><span class="chart-note">US$ millones</span></div><div id="chart_evolucion"></div></div>
+                <div class="chart-card"><div class="chart-header"><div class="chart-title">Participación por sector (2021–2024)</div><span class="chart-note">% del valor FOB</span></div><div id="chart_sectores"></div></div>
             </div>
+            <div class="grid-2">
+                <div class="chart-card"><div class="chart-header"><div class="chart-title">Exportaciones vs importaciones</div><span class="chart-note">US$ millones FOB</span></div><div id="chart_comercio_bilateral"></div></div>
+                <div class="chart-card">
+                    <div class="chart-header"><div class="chart-title">Balanza comercial</div><span class="chart-note">US$ millones FOB</span></div>
+                    <div class="table-container">
+                        <table class="data-table compact">
+                            <thead><tr><th>Año</th><th>Exportaciones</th><th>Importaciones</th><th>Balanza</th></tr></thead>
+                            <tbody>
+                                <tr><td>2021</td><td>554.2</td><td>53.2</td><td>500.9</td></tr>
+                                <tr><td>2022</td><td>606.7</td><td>33.3</td><td>573.4</td></tr>
+                                <tr><td>2023</td><td>617.8</td><td>38.5</td><td>579.3</td></tr>
+                                <tr><td>2024</td><td>610.7</td><td>52.0</td><td>558.7</td></tr>
+                                <tr class="total-row"><td>Total</td><td>2,389.4</td><td>177.0</td><td>2,212.3</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="note"><strong>Lectura.</strong> Las compras peruanas a Panamá subieron 35.2% en 2024, pero siguen representando solo 7.9% del intercambio. El superávit cayó 3.6% frente a 2023.</div>
+                </div>
+            </div>
+            <div class="note"><strong>Nota metodológica.</strong> Exportaciones: serie del dashboard (SUNAT/ADEX). Importaciones FOB: SUNAT, Anuarios Estadísticos 2022–2024, Cuadro N° 9. La balanza y el comercio total usan valores FOB de ambas corrientes. Cifras en US$ millones; pueden no sumar por redondeo.</div>
         </div>
 
         <!-- SECTOR SECTIONS -->
@@ -246,7 +514,7 @@
 
         <div class="chart-card" style="margin-bottom: 30px; margin-top: 30px;">
             <div class="chart-header"><div class="chart-title">Evolución 2021-2024: Valor vs Volumen</div></div>
-            <div id="chart_frescos_evol" style="height: 300px;"></div>
+            <div id="chart_frescos_evol"></div>
         </div>
 
         <div class="top-grid">
@@ -361,7 +629,7 @@
 
         <div class="chart-card" style="margin-bottom: 30px; margin-top: 30px;">
             <div class="chart-header"><div class="chart-title">Evolución 2021-2024: Valor vs Volumen</div></div>
-            <div id="chart_procesados_evol" style="height: 300px;"></div>
+            <div id="chart_procesados_evol"></div>
         </div>
 
         <div class="top-grid">
@@ -476,7 +744,7 @@
 
         <div class="chart-card" style="margin-bottom: 30px; margin-top: 30px;">
             <div class="chart-header"><div class="chart-title">Evolución 2021-2024: Valor vs Volumen</div></div>
-            <div id="chart_pesca_evol" style="height: 300px;"></div>
+            <div id="chart_pesca_evol"></div>
         </div>
 
         <div class="top-grid">
@@ -591,7 +859,7 @@
 
         <div class="chart-card" style="margin-bottom: 30px; margin-top: 30px;">
             <div class="chart-header"><div class="chart-title">Evolución 2021-2024: Valor vs Volumen</div></div>
-            <div id="chart_manufacturas_evol" style="height: 300px;"></div>
+            <div id="chart_manufacturas_evol"></div>
         </div>
 
         <div class="top-grid">
@@ -706,7 +974,7 @@
 
         <div class="chart-card" style="margin-bottom: 30px; margin-top: 30px;">
             <div class="chart-header"><div class="chart-title">Evolución 2021-2024: Valor vs Volumen</div></div>
-            <div id="chart_quimicos_evol" style="height: 300px;"></div>
+            <div id="chart_quimicos_evol"></div>
         </div>
 
         <div class="top-grid">
@@ -821,7 +1089,7 @@
 
         <div class="chart-card" style="margin-bottom: 30px; margin-top: 30px;">
             <div class="chart-header"><div class="chart-title">Evolución 2021-2024: Valor vs Volumen</div></div>
-            <div id="chart_textiles_evol" style="height: 300px;"></div>
+            <div id="chart_textiles_evol"></div>
         </div>
 
         <div class="top-grid">
@@ -843,6 +1111,140 @@
         </div>
     </div>
     
+
+        <!-- TURISMO -->
+        <div id="turismo" class="section">
+            <div class="section-heading">
+                <div><h2>Turismo bilateral</h2><p>Flujos de turistas residentes entre Perú y Panamá, 2021–2024.</p></div>
+                <span class="badge green"><i class="fa-solid fa-plane"></i> Turismo receptivo y emisivo</span>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card"><div class="kpi-icon" style="color:#0E9F6E"><i class="fa-solid fa-plane-arrival"></i></div><div class="kpi-info"><h4>Panameños en Perú (2024)</h4><h3>16,376</h3><span class="kpi-delta">+4.2% vs 2023</span><span class="kpi-note">0.5% de las llegadas a Perú</span></div></div>
+                <div class="kpi-card"><div class="kpi-icon" style="color:#2E6FDB"><i class="fa-solid fa-plane-departure"></i></div><div class="kpi-info"><h4>Peruanos en Panamá (2024)</h4><h3>172,514</h3><span class="kpi-delta negative">-13.4% vs 2023</span><span class="kpi-note">5.4% de las salidas de peruanos</span></div></div>
+                <div class="kpi-card"><div class="kpi-icon" style="color:#D91023"><i class="fa-solid fa-left-right"></i></div><div class="kpi-info"><h4>Brecha bilateral (2024)</h4><h3>10.5×</h3><span class="kpi-note">12.7× en 2023. Mide Perú→Panamá / Panamá→Perú.</span></div></div>
+                <div class="kpi-card"><div class="kpi-icon" style="color:#E6B400"><i class="fa-solid fa-rotate-left"></i></div><div class="kpi-info"><h4>Llegadas de Panamá vs 2019</h4><h3>73.2%</h3><span class="kpi-note">Salidas a Panamá: 122.4% de 2019</span></div></div>
+            </div>
+
+            <div class="grid-2">
+                <div class="chart-card">
+                    <div class="chart-header"><div class="chart-title">Flujos turísticos bilaterales</div><span class="chart-note">Miles de turistas</span></div>
+                    <div id="chart_turismo_flujos"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header"><div class="chart-title">Peso de Panamá en los flujos del Perú</div><span class="chart-note">Participación %</span></div>
+                    <div id="chart_turismo_peso"></div>
+                </div>
+            </div>
+
+            <div class="insight-strip">
+                <div><h5>Turismo emisivo</h5><strong>5.4%</strong><p>de los turistas peruanos que salieron al exterior en 2024 eligió Panamá. En llegadas, Panamá aporta 0.5%.</p></div>
+                <div><h5>Brecha</h5><strong>10.5×</strong><p>En 2024 salieron 10.5 turistas peruanos a Panamá por cada turista panameño que llegó a Perú. En 2021 la brecha era 42.4×.</p></div>
+                <div><h5>Nivel prepandemia</h5><strong>73.2%</strong><p>Las llegadas desde Panamá aún están 26.8% debajo de 2019. Las salidas de peruanos a Panamá ya superan 2019 en 22.4%.</p></div>
+            </div>
+
+            <div class="split">
+                <div class="chart-card">
+                    <div class="chart-header"><div class="chart-title">Tabla anual de turismo bilateral</div></div>
+                    <div class="table-container">
+                        <table class="data-table compact">
+                            <thead><tr><th>Año</th><th>Panamá → Perú</th><th>Perú → Panamá</th><th>Brecha (×)</th></tr></thead>
+                            <tbody>
+                                <tr><td>2021</td><td>2,083</td><td>88,309</td><td>42.4</td></tr>
+                                <tr><td>2022</td><td>12,188</td><td>170,451</td><td>14.0</td></tr>
+                                <tr><td>2023</td><td>15,721</td><td>199,283</td><td>12.7</td></tr>
+                                <tr><td>2024</td><td>16,376</td><td>172,514</td><td>10.5</td></tr>
+                                <tr class="total-row"><td>Total 21–24</td><td>46,368</td><td>630,557</td><td>13.6</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="note"><strong>Contexto.</strong> En 2024, Panamá representó 0.5% de las 3,256,693 llegadas internacionales a Perú y 5.4% de las 3,172,842 salidas de turistas peruanos. En 2021 la brecha fue alta por el cierre de fronteras.</div>
+                </div>
+                <div class="st-card" style="border-left-color:#0E9F6E;">
+                    <div class="st-header" style="color:#0E9F6E;"><i class="fa-solid fa-lightbulb"></i> Lectura estratégica</div>
+                    <div class="st-content">
+                        <p><strong>La brecha es la oportunidad.</strong> Panamá ya es un destino relevante para el viajero peruano, pero todavía pesa poco como origen de turistas hacia Perú.</p>
+                        <ul>
+                            <li>Diseñar paquetes cortos y de fin de semana para el viajero peruano.</li>
+                            <li>Usar el hub aéreo de Panamá para atraer turistas de terceros mercados.</li>
+                            <li>Promover turismo gastronómico, de reuniones y de compras.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="note"><strong>Fuente.</strong> MINCETUR/VMT/DGIETA-DIAITA, con información de la Superintendencia Nacional de Migraciones. Turistas residentes. Brecha = salidas de peruanos a Panamá / llegadas de panameños a Perú. Cifras de 2024 preliminares.</div>
+        </div>
+
+        <!-- INVERSIÓN -->
+        <div id="inversion" class="section">
+            <div class="section-heading">
+                <div><h2>Inversión bilateral</h2><p>Stock de inversión extranjera directa (IED) por país de domicilio, 2021–2024.</p></div>
+                <span class="badge blue"><i class="fa-solid fa-building-columns"></i> IED · stock</span>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card"><div class="kpi-icon" style="color:#2E6FDB"><i class="fa-solid fa-building-columns"></i></div><div class="kpi-info"><h4>Panamá en Perú (stock 2024)</h4><h3>US$ 1,094.1M</h3><span class="kpi-delta">+77.5% vs 2023</span></div></div>
+                <div class="kpi-card"><div class="kpi-icon" style="color:#E6B400"><i class="fa-solid fa-briefcase"></i></div><div class="kpi-info"><h4>Perú en Panamá (stock 2024)</h4><h3>US$ 350.3M</h3><span class="kpi-delta">+16.3% vs 2023</span><span class="kpi-note">-46.3% vs 2021</span></div></div>
+                <div class="kpi-card"><div class="kpi-icon" style="color:#0F2130"><i class="fa-solid fa-layer-group"></i></div><div class="kpi-info"><h4>Stock bilateral (2024)</h4><h3>US$ 1,444.4M</h3><span class="kpi-delta">+57.4% vs 2023</span></div></div>
+                <div class="kpi-card"><div class="kpi-icon" style="color:#D91023"><i class="fa-solid fa-chart-pie"></i></div><div class="kpi-info"><h4>Peso de Panamá en el stock</h4><h3>75.7%</h3><span class="kpi-note">Perú en Panamá: 24.3% del stock bilateral</span></div></div>
+            </div>
+
+            <div class="grid-2">
+                <div class="chart-card">
+                    <div class="chart-header"><div class="chart-title">Stock de IED bilateral</div><span class="chart-note">US$ millones</span></div>
+                    <div id="chart_inversion_stock"></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header"><div class="chart-title">Stock peruano en Panamá por sector (2024)</div><span class="chart-note">% del total</span></div>
+                    <div id="chart_inversion_sector"></div>
+                </div>
+            </div>
+
+            <div class="insight-strip">
+                <div><h5>Panamá pesa más</h5><strong>75.7%</strong><p>del stock bilateral está en Perú con origen Panamá: US$ 1,094.1M de US$ 1,444.4M.</p></div>
+                <div><h5>Salto en 2024</h5><strong>+77.5%</strong><p>El stock panameño en Perú pasó de US$ 616.4M a US$ 1,094.1M. La cifra se registra por país de domicilio.</p></div>
+                <div><h5>Inversión peruana financiera</h5><strong>89.0%</strong><p>del stock peruano en Panamá está en finanzas y seguros: US$ 311.9M de US$ 350.3M.</p></div>
+            </div>
+
+            <div class="split">
+                <div class="chart-card">
+                    <div class="chart-header"><div class="chart-title">Stock y flujo de inversión</div></div>
+                    <div class="table-container">
+                        <table class="data-table compact">
+                            <thead><tr><th>Año</th><th>Panamá en Perú</th><th>Perú en Panamá</th><th>Stock bilateral</th><th>Flujo Perú → Panamá</th></tr></thead>
+                            <tbody>
+                                <tr><td>2021</td><td>616.4</td><td>652.4</td><td>1,268.8</td><td>232.1</td></tr>
+                                <tr><td>2022</td><td>616.4</td><td>635.2</td><td>1,251.6</td><td><span class="neg-text">-17.2</span></td></tr>
+                                <tr><td>2023</td><td>616.4</td><td>301.2</td><td>917.6</td><td><span class="neg-text">-334.0</span></td></tr>
+                                <tr><td>2024</td><td>1,094.1</td><td>350.3</td><td>1,444.4</td><td>49.1</td></tr>
+                                <tr class="total-row"><td>Acumulado 21–24</td><td>—</td><td>—</td><td>—</td><td><span class="neg-text">-70.0</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="note"><strong>Nota.</strong> Stock y flujo en US$ millones. Balboas = dólares estadounidenses (1:1). El stock de Panamá en Perú mide aportes al capital por país de domicilio (PROINVERSIÓN). El stock y flujo de Perú en Panamá provienen de INEC; 2023–2024 son preliminares (P). Un flujo negativo indica desinversión.</div>
+                </div>
+                <div class="st-card" style="border-left-color:#2E6FDB;">
+                    <div class="st-header" style="color:#2E6FDB;"><i class="fa-solid fa-city"></i> Empresas peruanas en Panamá</div>
+                    <p style="font-size:13px; line-height:1.6; color:var(--muted); margin:0 0 8px;">Capital peruano en banca, belleza, alimentos, logística y gastronomía. Doce casos documentados por INTELCOM.</p>
+                    <div class="company-grid">
+                        <div class="company-chip"><i class="fa-solid fa-gears"></i><div><strong>Abundance Global Corp.</strong><span>Ingeniería y geotecnia</span></div></div>
+                        <div class="company-chip"><i class="fa-solid fa-umbrella-beach"></i><div><strong>Aguaclara</strong><span>Franquicia de moda de playa</span></div></div>
+                        <div class="company-chip"><i class="fa-solid fa-utensils"></i><div><strong>Ajepana, S.A.</strong><span>Alimentos y bebidas</span></div></div>
+                        <div class="company-chip"><i class="fa-solid fa-building-columns"></i><div><strong>Banco Crédito del Perú</strong><span>Banca · licencia internacional</span></div></div>
+                        <div class="company-chip"><i class="fa-solid fa-spray-can-sparkles"></i><div><strong>Belcorp</strong><span>Productos de belleza</span></div></div>
+                        <div class="company-chip"><i class="fa-solid fa-boxes-stacked"></i><div><strong>Centralpack Corp.</strong><span>Envasado · Zonas Francas</span></div></div>
+                        <div class="company-chip"><i class="fa-solid fa-fish"></i><div><strong>Embarcadero 41</strong><span>Gastronomía</span></div></div>
+                        <div class="company-chip"><i class="fa-solid fa-pills"></i><div><strong>Eske Group</strong><span>Formulaciones farmacéuticas</span></div></div>
+                        <div class="company-chip"><i class="fa-solid fa-building-columns"></i><div><strong>Inteligo Bank Ltd.</strong><span>Banca · licencia internacional</span></div></div>
+                        <div class="company-chip"><i class="fa-solid fa-microscope"></i><div><strong>Medysis International</strong><span>Soluciones para farmacéutica</span></div></div>
+                        <div class="company-chip"><i class="fa-solid fa-utensils"></i><div><strong>Tanta</strong><span>Gastronomía peruana</span></div></div>
+                        <div class="company-chip"><i class="fa-solid fa-truck-fast"></i><div><strong>Yobel Supply Chain</strong><span>Gestión logística</span></div></div>
+                    </div>
+                    <div class="note">Fuente: INTELCOM Panamá, Ficha País Perú (actualizada al 15 de mayo de 2025). La lista no es exhaustiva y refleja empresas identificadas por esa fuente.</div>
+                </div>
+            </div>
+            <div class="note"><strong>Metodología.</strong> El stock por país de domicilio no identifica al beneficiario final: parte del capital puede provenir de terceros países y canalizarse desde Panamá. Un cambio de stock puede reflejar aportes, capitalizaciones o reclasificaciones; no equivale al flujo anual. PROINVERSIÓN actualiza la serie a diciembre de 2025; INEC Panamá publica 2023–2024 como preliminares.</div>
+        </div>
 
         <!-- GLOSARIO -->
         <div id="glosario" class="section">
@@ -886,14 +1288,50 @@
                     <div class="gl-def">Tratado de Libre Comercio. Acuerdo comercial vinculante que reduce o elimina aranceles entre países.</div>
                     <div class="gl-ex"><strong>Ejemplo:</strong> El TLC Perú-Panamá permite que nuestras uvas entren con 0% de arancel, dándonos ventaja sobre países sin tratado.</div>
                 </div>
+                <div class="glossary-card">
+                    <div class="gl-term">Balanza comercial <i class="fa-solid fa-scale-balanced"></i></div>
+                    <div class="gl-def">Diferencia entre el valor de las exportaciones y el de las importaciones de bienes de un país en un período. Si es positiva, hay superávit; si es negativa, déficit.</div>
+                    <div class="gl-ex"><strong>Ejemplo:</strong> En 2024 Perú exportó US$ 610.7M a Panamá e importó US$ 52.0M. La balanza fue +US$ 558.7M (superávit).</div>
+                </div>
+                <div class="glossary-card">
+                    <div class="gl-term">IED <i class="fa-solid fa-building-columns"></i></div>
+                    <div class="gl-def">Inversión Extranjera Directa. Aportes de capital extranjero a empresas locales, con capacidad de influir en su gestión. Es distinta de la inversión de portafolio (acciones o bonos en bolsa).</div>
+                    <div class="gl-ex"><strong>Ejemplo:</strong> La instalación o ampliación de una filial bancaria peruana en Panamá es inversión directa de Perú en Panamá.</div>
+                </div>
+                <div class="glossary-card">
+                    <div class="gl-term">Stock de IED <i class="fa-solid fa-layer-group"></i></div>
+                    <div class="gl-def">Valor acumulado de la inversión directa extranjera en una fecha de corte. Se mide al cierre del año. No es lo mismo que el flujo anual (aportes o retiros del año).</div>
+                    <div class="gl-ex"><strong>Ejemplo:</strong> El stock de Panamá en Perú al cierre de 2024 fue US$ 1,094.1M. El flujo de Perú hacia Panamá ese año fue US$ 49.1M.</div>
+                </div>
+                <div class="glossary-card">
+                    <div class="gl-term">Turismo receptivo y emisivo <i class="fa-solid fa-plane"></i></div>
+                    <div class="gl-def">El turismo receptivo cuenta las llegadas de turistas no residentes a un país. El emisivo cuenta las salidas de turistas residentes hacia el exterior. Ambos miden turistas que pernoctan.</div>
+                    <div class="gl-ex"><strong>Ejemplo:</strong> Un turista panameño que visita Perú entra en el turismo receptivo peruano. Un turista peruano que viaja a Panamá entra en el turismo emisivo peruano.</div>
+                </div>
+                <div class="glossary-card">
+                    <div class="gl-term">Domicilio vs. beneficiario final <i class="fa-solid fa-map-pin"></i></div>
+                    <div class="gl-def">El país de domicilio es donde se registra la inversión. El beneficiario final es la persona o entidad que realmente la controla. Panamá puede ser domicilio de capital de otros países.</div>
+                    <div class="gl-ex"><strong>Ejemplo:</strong> Una sociedad constituida en Panamá puede invertir en Perú con capital de un tercer país. La estadística por domicilio la cuenta como inversión panameña.</div>
+                </div>
+                <div class="glossary-card" style="grid-column: 1 / -1; border-top-color:#2E6FDB;">
+                    <div class="gl-term">Fuentes y notas metodológicas <i class="fa-solid fa-database"></i></div>
+                    <div class="source-list">
+                        <div class="source-item"><strong>Comercio de bienes</strong>Exportaciones: serie del dashboard (SUNAT/ADEX). Importaciones FOB: <a href="https://www.sunat.gob.pe/estad-comExt/modelo_web/informes/anuarios/2024/cdro_09.xlsx" target="_blank" rel="noopener">SUNAT, Anuario Estadístico 2024, Cuadro N° 9</a>; años previos: Anuarios 2022 y 2023. Valores FOB en US$.</div>
+                        <div class="source-item"><strong>Turismo</strong><a href="https://cdn.www.gob.pe/uploads/document/file/7566713/5278963-compendio-cifras-de-turismo-diciembre-2024.pdf?v=1738358576" target="_blank" rel="noopener">MINCETUR, Compendio de Cifras de Turismo, diciembre 2024</a>. Cuadros de llegada de turistas internacionales y salida de turistas peruanos residentes. Fuente primaria: Superintendencia Nacional de Migraciones.</div>
+                        <div class="source-item"><strong>Inversión: Panamá en Perú</strong><a href="https://www.investinperu.pe/wp-content/uploads/0224/11/saldo-de-ied-en-el-peru-por-pais-de-domicilio_a-dic-2025.pdf" target="_blank" rel="noopener">PROINVERSIÓN, Saldo de IED en el Perú por país de domicilio, a diciembre de 2025</a>. Millones de US$, aportes al capital.</div>
+                        <div class="source-item"><strong>Inversión: Perú en Panamá</strong><a href="http://www.inec.gob.pa/archivos/P0705547520261130073749Bolet%C3%ADn%20IED%20A%C3%B1os%202021-25.pdf" target="_blank" rel="noopener">INEC Panamá, Boletín IED 2021–2025</a>. Cuadros 4, 5 y 10. Miles de balboas (1 balboa = 1 US$). 2023–2024 preliminares.</div>
+                        <div class="source-item"><strong>Empresas peruanas en Panamá</strong><a href="https://intelcom.gob.pa/storage/cat-tratados/May2025/MO3YP1VngikGvXsplzev.pdf" target="_blank" rel="noopener">INTELCOM Panamá, Ficha País Perú, mayo 2025</a>. Lista no exhaustiva de empresas identificadas por la fuente.</div>
+                        <div class="source-item"><strong>Alcance</strong>Período 2021–2024. Cifras en US$ corrientes. Los totales pueden no coincidir por redondeo. Las comparaciones con 2019 usan datos de MINCETUR para ese año.</div>
+                    </div>
+                </div>
             </div>
         </div>
 
         <!-- CONCLUSIONES MAESTRAS -->
         <div id="conclusiones" class="section">
             <div class="conclusions-hero">
-                <h3>🎯 Conclusiones Maestras (2021-2024)</h3>
-                <p>Análisis estratégico de alto nivel basado en la intersección de datos de valor, volumen, retención y origen.</p>
+                <h3>🎯 Conclusiones (2021–2024)</h3>
+                <p>Seis lecturas sobre comercio, turismo e inversión entre Perú y Panamá.</p>
             </div>
             <div class="conclusions-grid">
                 <div class="conclusion-card">
@@ -920,40 +1358,221 @@
                     <div class="cc-text">Perdemos el 40% de los exportadores cada año (Churn). El problema no es la promoción comercial (atraer), sino la competitividad logística y financiera (retener). El 'Soft Landing' es más crítico que las ferias.</div>
                     <div class="cc-highlight">Acción: Programas de "Soft Landing" y consolidación logística para PyMEs.</div>
                 </div>
+                <div class="conclusion-card">
+                    <div class="cc-icon"><i class="fa-solid fa-plane"></i></div>
+                    <div class="cc-title">5. Turismo: una relación asimétrica</div>
+                    <div class="cc-text">Panamá recibe a 5.4% de los turistas peruanos que salen del país, pero aporta solo 0.5% de las llegadas internacionales a Perú. En 2024 salieron 172,514 peruanos hacia Panamá y llegaron 16,376 panameños: una brecha de 10.5 veces. Las llegadas desde Panamá aún están 26.8% debajo de 2019.</div>
+                    <div class="cc-highlight">Acción: paquetes cortos, conectividad y promoción focalizada en el viajero panameño.</div>
+                </div>
+                <div class="conclusion-card">
+                    <div class="cc-icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <div class="cc-title">6. Inversión: manda el stock, no el flujo</div>
+                    <div class="cc-text">El stock bilateral llegó a US$ 1,444.4M en 2024. Panamá aporta 75.7% y su stock en Perú saltó 77.5% en un año. Del stock peruano en Panamá, 89.0% está en finanzas y seguros. Los flujos anuales son volátiles: el acumulado Perú→Panamá 2021–2024 fue -US$ 70.0M.</div>
+                    <div class="cc-highlight">Acción: leer el stock por domicilio con cautela y ampliar la presencia peruana en servicios no financieros.</div>
+                </div>
             </div>
         </div>
 
-    </div>
+    </main>
 
     <script>
-        function showSection(id, element) {
-            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-            document.getElementById(id).classList.add('active');
-            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
-            element.classList.add('active');
-            window.dispatchEvent(new Event('resize'));
+        const COLORS = { red: '#D91023', navy: '#0F2130', green: '#0E9F6E', blue: '#2E6FDB', gold: '#E6B400', purple: '#9B59B6', slate: '#94A3B8' };
+        const config = { responsive: true, displayModeBar: false };
+        const YEARS = [2021, 2022, 2023, 2024];
+
+        const DATA = {
+            trade: {
+                exports: [554152558.11, 606718083.74, 617802446.95, 610690962.02],
+                imports: [53.211579146, 33.309134840, 38.477025570, 52.029881654]
+            },
+            tourism: {
+                inbound: [2083, 12188, 15721, 16376],
+                outbound: [88309, 170451, 199283, 172514],
+                inboundShare: [0.4688, 0.6066, 0.6227, 0.5028],
+                outboundShare: [14.3070, 8.0456, 6.7013, 5.4372]
+            },
+            investment: {
+                panamaInPeru: [616.4, 616.4, 616.4, 1094.1],
+                peruInPanama: [652.4, 635.2, 301.2, 350.3],
+                peruSector: [311.935, 22.921, 15.440]
+            }
+        };
+        const exportsM = DATA.trade.exports.map(v => v / 1000000);
+
+        const baseLayout = {
+            autosize: true,
+            height: 320,
+            margin: { t: 18, b: 36, l: 48, r: 28 },
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            font: { family: 'Inter, sans-serif', color: '#64748B', size: 12 },
+            hoverlabel: { bgcolor: '#0F2130', bordercolor: '#0F2130', font: { color: '#FFFFFF', family: 'Inter, sans-serif', size: 12 } },
+            xaxis: { showgrid: false, fixedrange: true, tickmode: 'linear', dtick: 1, tick0: 2021, tickfont: { size: 12 } },
+            yaxis: { showgrid: true, gridcolor: '#EDF1F7', zerolinecolor: '#DDE5F3', fixedrange: true, tickfont: { size: 12 } },
+            legend: { orientation: 'h', x: 0, y: 1.14, xanchor: 'left', yanchor: 'bottom', font: { size: 11 } },
+            showlegend: true
+        };
+
+        function makeLayout(overrides) {
+            const o = overrides || {};
+            const result = Object.assign({}, baseLayout, o);
+            ['xaxis', 'yaxis', 'legend'].forEach(key => {
+                if (o[key]) result[key] = Object.assign({}, baseLayout[key], o[key]);
+            });
+            return result;
         }
 
-        const config = {responsive: true, displayModeBar: false};
-        const layout_base = { autosize: true, height: 320, margin: {t: 10, b: 30, l: 40, r: 10}, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: {family: 'Inter, sans-serif', color: '#666'}, xaxis: {showgrid: false}, yaxis: {showgrid: true, gridcolor: '#f0f0f0'} };
-
-        Plotly.newPlot('chart_evolucion', [{x: [2021, 2022, 2023, 2024], y: [554152558.11, 606718083.74, 617802446.95, 610690962.02], type: 'scatter', mode: 'lines+markers', fill: 'tozeroy', line: {color: '#D91023', width: 3, shape: 'spline'}, marker: {size: 8, color: '#0F2130'}}], layout_base, config);
-        Plotly.newPlot('chart_sectores', [{labels: ['Combustibles', 'Manufacturas', 'Agro Fresco', 'Agro Procesado', 'Químicos', 'Textiles', 'Pescados y Mariscos', 'Otros'], values: [1791522739.3799999, 199312743.18, 171386408.57, 90142768.59, 62831976.6, 41818135.25, 32323410.84, 25868.41], type: 'pie', hole: 0.6, marker: {colors: ['#27AE60', '#F39C12', '#0077be', '#3498DB', '#9B59B6', '#E67E22', '#95a5a6']}, textinfo: 'percent', hoverinfo: 'label+value+percent'}], {...layout_base, showlegend: true, legend: {orientation: 'h', y: -0.1}}, config);
-
-        function createDualChart(divId, x, yVal, yVol, color) {
-            var trace1 = {x: x, y: yVol, name: 'Volumen (Kg)', type: 'bar', marker: {color: '#E0E0E0'}, opacity: 0.7};
-            var trace2 = {x: x, y: yVal, name: 'Valor (USD)', type: 'scatter', mode: 'lines+markers', yaxis: 'y2', line: {color: color, width: 3}};
-            var layout = { height: 300, margin: {t: 30, b: 30, l: 50, r: 50}, showlegend: true, legend: {orientation: 'h', y: 1.1}, xaxis: {showgrid: false}, yaxis: {title: 'Kg', showgrid: false, showticklabels: false}, yaxis2: {title: 'USD', overlaying: 'y', side: 'right', showgrid: true, gridcolor: '#f0f0f0'} };
-            Plotly.newPlot(divId, [trace1, trace2], layout, config);
+        function render(id, traces, overrides) {
+            const el = document.getElementById(id);
+            if (!el || typeof Plotly === 'undefined') return;
+            Plotly.newPlot(el, traces, makeLayout(overrides), config);
         }
 
-        createDualChart('chart_frescos_evol', [2021, 2022, 2023, 2024], [45872619.23, 45589714.24, 39879860.99, 40044214.11], [51094572.477000006, 51522598.755, 32796657.593000002, 29649705.297000002], '#27AE60');
-createDualChart('chart_procesados_evol', [2021, 2022, 2023, 2024], [17921746.79, 18845378.35, 23754206.76, 29621436.69], [15122286.634, 10909702.981, 13678230.7, 17722272.844], '#F39C12');
-createDualChart('chart_pesca_evol', [2021, 2022, 2023, 2024], [7995580.3, 7627800.58, 6686912.51, 10013117.45], [3350087.768, 3399733.972, 2736128.58, 4033407.04], '#0077be');
-createDualChart('chart_manufacturas_evol', [2021, 2022, 2023, 2024], [42550094.33, 53579098.51, 50358881.42, 52824668.92], [20852135.283, 24910586.423, 25198551.676, 50909962.72], '#3498DB');
-createDualChart('chart_quimicos_evol', [2021, 2022, 2023, 2024], [11232587.29, 20165980.12, 15904516.8, 15528892.39], [11782444.078, 17261978.112, 8878300.145, 10596928.843], '#9B59B6');
-createDualChart('chart_textiles_evol', [2021, 2022, 2023, 2024], [8907703.04, 14600937.56, 9988979.56, 8320515.09], [799922.205, 1273642.316, 701271.14, 537821.596], '#E67E22');
+        function resizeCharts(root) {
+            if (typeof Plotly === 'undefined') return;
+            root.querySelectorAll('.js-plotly-plot').forEach(el => {
+                try { Plotly.Plots.resize(el); } catch (e) { /* hidden charts are skipped */ }
+            });
+        }
 
+        function showSection(id) {
+            const target = document.getElementById(id);
+            if (!target) return;
+            document.querySelectorAll('.section').forEach(sec => sec.classList.toggle('active', sec === target));
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.toggle('active', nav.dataset.section === id));
+            window.scrollTo(0, 0);
+            requestAnimationFrame(() => resizeCharts(target));
+        }
+
+        /* ---------- TRAZOS COMPARTIDOS ---------- */
+        const barTrace = (y, name, color) => ({
+            x: YEARS, y: y, name: name, type: 'bar', marker: { color: color },
+            hovertemplate: '%{x}<br>' + name + ': <b>US$ %{y:,.1f}M</b><extra></extra>'
+        });
+
+        const lineTrace = (y, name, color, hoverValue, customdata) => ({
+            x: YEARS, y: y, name: name, type: 'scatter', mode: 'lines+markers', customdata: customdata,
+            line: { color: color, width: 3, shape: 'spline' },
+            marker: { size: 7, color: color, line: { color: '#FFFFFF', width: 1.5 } },
+            hovertemplate: '%{x}<br>' + name + ': <b>' + hoverValue + '</b><extra></extra>'
+        });
+
+        const tradeTraces = () => [
+            barTrace(exportsM, 'Exportaciones', COLORS.red),
+            barTrace(DATA.trade.imports, 'Importaciones', COLORS.navy)
+        ];
+
+        const tourismFlowTraces = () => [
+            lineTrace(DATA.tourism.outbound.map(v => v / 1000), 'Perú → Panamá', COLORS.blue, '%{customdata:,.0f} turistas', DATA.tourism.outbound),
+            lineTrace(DATA.tourism.inbound.map(v => v / 1000), 'Panamá → Perú', COLORS.green, '%{customdata:,.0f} turistas', DATA.tourism.inbound)
+        ];
+
+        const investmentStockTraces = () => [
+            barTrace(DATA.investment.panamaInPeru, 'Panamá en Perú', COLORS.blue),
+            barTrace(DATA.investment.peruInPanama, 'Perú en Panamá', COLORS.gold)
+        ];
+
+        /* ---------- RESUMEN ---------- */
+        render('chart_resumen_comercio', tradeTraces(), {
+            height: 250, margin: { t: 30, b: 26, l: 38, r: 18 }, barmode: 'group', bargap: 0.35, bargroupgap: 0.1,
+            yaxis: { range: [0, 720], ticksuffix: 'M', tickfont: { size: 10 } },
+            xaxis: { tickfont: { size: 10 } },
+            legend: { font: { size: 10 }, y: 1.2 }
+        });
+
+        render('chart_resumen_turismo', tourismFlowTraces(), {
+            height: 250, margin: { t: 30, b: 26, l: 42, r: 20 },
+            yaxis: { range: [0, 220], dtick: 50, ticksuffix: ' mil', tickfont: { size: 10 } },
+            xaxis: { tickfont: { size: 10 } },
+            legend: { font: { size: 10 }, y: 1.2 }
+        });
+
+        render('chart_resumen_inversion', investmentStockTraces(), {
+            height: 250, margin: { t: 30, b: 26, l: 42, r: 18 }, barmode: 'group', bargap: 0.35, bargroupgap: 0.1,
+            yaxis: { range: [0, 1250], dtick: 250, ticksuffix: 'M', tickfont: { size: 10 } },
+            xaxis: { tickfont: { size: 10 } },
+            legend: { font: { size: 10 }, y: 1.2 }
+        });
+
+        /* ---------- COMERCIO ---------- */
+        render('chart_evolucion', [{
+            x: YEARS, y: exportsM, name: 'Exportaciones', type: 'scatter', mode: 'lines+markers',
+            fill: 'tozeroy', fillcolor: 'rgba(217,16,35,0.07)',
+            line: { color: COLORS.red, width: 3, shape: 'spline' },
+            marker: { size: 8, color: COLORS.navy, line: { color: '#FFFFFF', width: 2 } },
+            hovertemplate: '%{x}<br><b>US$ %{y:,.1f}M</b><extra></extra>'
+        }], { showlegend: false, yaxis: { ticksuffix: 'M' } });
+
+        render('chart_sectores', [{
+            labels: ['Combustibles', 'Manufacturas', 'Agro Fresco', 'Agro Procesado', 'Químicos', 'Textiles', 'Pescados y Mariscos', 'Otros'],
+            values: [1791522739.38, 199312743.18, 171386408.57, 90142768.59, 62831976.60, 41818135.25, 32323410.84, 25868.41],
+            type: 'pie', hole: 0.6, sort: false,
+            marker: { colors: [COLORS.navy, '#3498DB', '#27AE60', '#F39C12', COLORS.purple, '#E67E22', '#0077BE', COLORS.slate], line: { color: '#FFFFFF', width: 2 } },
+            textinfo: 'percent', textposition: 'inside', insidetextorientation: 'radial',
+            hovertemplate: '%{label}<br>US$ %{value:,.0f}<br><b>%{percent}</b><extra></extra>'
+        }], {
+            height: 340, margin: { t: 0, b: 56, l: 0, r: 0 },
+            showlegend: true, legend: { orientation: 'h', x: 0.5, y: -0.13, xanchor: 'center', yanchor: 'top', font: { size: 10.5 } }
+        });
+
+        render('chart_comercio_bilateral', tradeTraces(), {
+            barmode: 'group', bargap: 0.35, bargroupgap: 0.1,
+            yaxis: { range: [0, 720], ticksuffix: 'M' }, legend: { y: 1.16 }
+        });
+
+        /* ---------- TURISMO ---------- */
+        render('chart_turismo_flujos', tourismFlowTraces(), {
+            height: 340, margin: { t: 30, b: 34, l: 52, r: 28 },
+            yaxis: { range: [0, 220], dtick: 50, ticksuffix: ' mil' }, legend: { y: 1.15 }
+        });
+
+        render('chart_turismo_peso', [
+            lineTrace(DATA.tourism.outboundShare, 'Perú → Panamá (salidas)', COLORS.blue, '%{y:.2f}%'),
+            lineTrace(DATA.tourism.inboundShare, 'Panamá → Perú (llegadas)', COLORS.green, '%{y:.2f}%')
+        ], {
+            height: 340, margin: { t: 30, b: 34, l: 46, r: 28 },
+            yaxis: { range: [0, 16], dtick: 4, ticksuffix: '%' }, legend: { y: 1.15 }
+        });
+
+        /* ---------- INVERSIÓN ---------- */
+        render('chart_inversion_stock', investmentStockTraces(), {
+            height: 340, barmode: 'group', bargap: 0.35, bargroupgap: 0.1,
+            yaxis: { range: [0, 1250], dtick: 250, ticksuffix: 'M' }, legend: { y: 1.15 }
+        });
+
+        render('chart_inversion_sector', [{
+            labels: ['Finanzas y seguros', 'Comercio mayorista y minorista', 'Otras actividades'],
+            values: DATA.investment.peruSector,
+            type: 'pie', hole: 0.6, sort: false,
+            marker: { colors: [COLORS.blue, COLORS.gold, COLORS.slate], line: { color: '#FFFFFF', width: 2 } },
+            textinfo: 'percent', textposition: 'inside', insidetextorientation: 'radial',
+            hovertemplate: '%{label}<br><b>US$ %{value:,.1f}M</b><br>%{percent}<extra></extra>'
+        }], {
+            height: 340, margin: { t: 0, b: 56, l: 0, r: 0 },
+            showlegend: true, legend: { orientation: 'h', x: 0.5, y: -0.13, xanchor: 'center', yanchor: 'top', font: { size: 10.5 } }
+        });
+
+        /* ---------- EXPORTACIONES POR SECTOR ---------- */
+        function createDualChart(divId, yVal, yVol, color) {
+            const traces = [
+                { x: YEARS, y: yVol, name: 'Volumen (kg)', type: 'bar', marker: { color: '#DCE3EF' }, hovertemplate: '%{x}<br>Volumen: <b>%{y:,.0f} kg</b><extra></extra>' },
+                { x: YEARS, y: yVal, name: 'Valor (US$)', type: 'scatter', mode: 'lines+markers', yaxis: 'y2', line: { color: color, width: 3, shape: 'spline' }, marker: { size: 6, color: color, line: { color: '#FFFFFF', width: 1.5 } }, hovertemplate: '%{x}<br>Valor: <b>US$ %{y:,.0f}</b><extra></extra>' }
+            ];
+            render(divId, traces, {
+                height: 300, margin: { t: 34, b: 30, l: 48, r: 58 },
+                legend: { y: 1.16, font: { size: 10 } },
+                xaxis: { showgrid: false },
+                yaxis: { title: { text: 'Volumen (kg)', font: { size: 10 } }, showgrid: false, showticklabels: false },
+                yaxis2: { title: { text: 'Valor (US$)', font: { size: 10 } }, overlaying: 'y', side: 'right', showgrid: true, gridcolor: '#EDF1F7', zeroline: false, tickprefix: '$', tickformat: '.2s', fixedrange: true, tickfont: { size: 10 } }
+            });
+        }
+
+        createDualChart('chart_frescos_evol', [45872619.23, 45589714.24, 39879860.99, 40044214.11], [51094572.477, 51522598.755, 32796657.593, 29649705.297], '#27AE60');
+        createDualChart('chart_procesados_evol', [17921746.79, 18845378.35, 23754206.76, 29621436.69], [15122286.634, 10909702.981, 13678230.7, 17722272.844], '#F39C12');
+        createDualChart('chart_pesca_evol', [7995580.3, 7627800.58, 6686912.51, 10013117.45], [3350087.768, 3399733.972, 2736128.58, 4033407.04], '#0077BE');
+        createDualChart('chart_manufacturas_evol', [42550094.33, 53579098.51, 50358881.42, 52824668.92], [20852135.283, 24910586.423, 25198551.676, 50909962.72], '#3498DB');
+        createDualChart('chart_quimicos_evol', [11232587.29, 20165980.12, 15904516.8, 15528892.39], [11782444.078, 17261978.112, 8878300.145, 10596928.843], '#9B59B6');
+        createDualChart('chart_textiles_evol', [8907703.04, 14600937.56, 9988979.56, 8320515.09], [799922.205, 1273642.316, 701271.14, 537821.596], '#E67E22');
     </script>
 </body>
 </html>
